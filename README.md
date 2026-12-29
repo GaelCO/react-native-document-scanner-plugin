@@ -23,9 +23,18 @@ After installing the plugin, you need to follow the steps below
 
 - `NSCameraUsageDescription` (`Privacy - Camera Usage Description`)
 
-2. Install pods by running
+2. Link the native code, depending on how your app manages its iOS dependencies
+
+- CocoaPods
+
 ```bash
 cd ios && pod install && cd ..
+```
+
+- Swift Package Manager (React Native 0.88 or later): there's nothing to run if your app already uses it, the plugin gets linked on the next build. To move an existing app from CocoaPods to Swift Package Manager, run
+
+```bash
+npx react-native spm add --deintegrate
 ```
 
 ### Android

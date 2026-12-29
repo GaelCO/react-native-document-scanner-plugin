@@ -1,7 +1,16 @@
 #import <VisionKit/VisionKit.h>
 #import "DocumentScanner.h"
 
-#if __has_include(<DocumentScanner/DocumentScanner-Swift.h>)
+#if SWIFT_PACKAGE
+// SwiftPM builds the Swift sources as a separate target, and Xcode does not
+// expose its generated header to Objective-C++. Keep this declaration in sync
+// with RNDocumentScanner in DocumentScanner.swift.
+@interface RNDocumentScanner : NSObject
+- (void)scanDocument:(NSDictionary *)options
+             resolve:(RCTPromiseResolveBlock)resolve
+              reject:(RCTPromiseRejectBlock)reject;
+@end
+#elif __has_include(<DocumentScanner/DocumentScanner-Swift.h>)
 #import <DocumentScanner/DocumentScanner-Swift.h>
 #elif __has_include("DocumentScanner-Swift.h")
 #import "DocumentScanner-Swift.h"

@@ -49,6 +49,16 @@ To run the example app on iOS:
 yarn example ios
 ```
 
+The example app uses CocoaPods by default. The library also ships a `Package.swift`, so changes to the iOS code need to be tested with Swift Package Manager too. From the `example` directory, switch to it with:
+
+```sh
+npx react-native spm add --deintegrate
+```
+
+and go back to CocoaPods with `npx react-native spm deinit` followed by `pod install` in `example/ios`. Don't commit the changes these commands make to the Xcode project.
+
+When you add, rename or remove an iOS source file, update `Package.swift` accordingly: Swift and Objective-C++ files belong to separate targets there.
+
 To confirm that the app is running with the new architecture, you can check the Metro logs for a message like this:
 
 ```sh

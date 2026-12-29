@@ -20,6 +20,7 @@
     "ios",
     "cpp",
     "*.podspec",
+    "Package.swift",
     "react-native.config.js",
     "expo-plugin",
     "app.plugin.js",
@@ -162,6 +163,9 @@
     "android": {
       "javaPackageName": "com.documentscanner"
     }
+  },
+  "swiftpmConfig": {
+    "name": "DocumentScanner"
   },
   "create-react-native-library": {
     "languages": "kotlin-objc",
