@@ -67,7 +67,7 @@ class DocumentScannerModule(reactContext: ReactApplicationContext) :
 
     val scanner: GmsDocumentScanner =
       GmsDocumentScanning.getClient(documentScannerOptionsBuilder.build())
-    val scannerLauncher: ActivityResultLauncher<IntentSenderRequest?> =
+    val scannerLauncher: ActivityResultLauncher<IntentSenderRequest> =
       (currentActivity as ComponentActivity).activityResultRegistry.register(
         "document-scanner",
         StartIntentSenderForResult(),
